@@ -1,12 +1,11 @@
 {
-  "id": "./",
+  "id": "/jamlife/",
   "name": "JamLife — Organizador Pessoal & Profissional",
   "short_name": "JamLife",
   "description": "Organizador minimalista estilo Trello com calendário, wishlist, planos futuros, canal FM, analisador de planilhas, Vitrola 3D e espaço de tecladista.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
   "background_color": "#0c1424",
   "theme_color": "#0c1424",
@@ -20,22 +19,10 @@
       "purpose": "any"
     },
     {
-      "src": "img/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
       "src": "img/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
-    },
-    {
-      "src": "img/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
     }
   ]
 }

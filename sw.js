@@ -1,5 +1,5 @@
 /* Service Worker — JamLife (PWA Offline + Notificações) */
-const CACHE_NAME = 'jamlife-v18';
+const CACHE_NAME = 'jamlife-v19';
 const ASSETS = [
     './',
     './index.html',
