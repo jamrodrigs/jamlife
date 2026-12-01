@@ -1,5 +1,5 @@
 /* Service Worker — JamLife (PWA Offline + Notificações) */
-const CACHE_NAME = 'jamlife-v17';
+const CACHE_NAME = 'jamlife-v18';
 const ASSETS = [
     './',
     './index.html',
@@ -27,7 +27,9 @@ const ASSETS = [
 
 self.addEventListener('install', (event) => {
     event.waitUntil(
-        caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+        caches.open(CACHE_NAME).then((cache) =>
+            Promise.allSettled(ASSETS.map((url) => cache.add(url).catch(() => {})))
+        )
     );
     self.skipWaiting();
 });

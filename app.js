@@ -5838,7 +5838,8 @@
             dispararNotificacao('Lembrete JamLife', 'Hoje faz 39 anos do show Bad World Tour em Brisbane (28/11/1987)!');
         });
 
-        $('#btn-pwa-info').addEventListener('click', () => {
+        $('#btn-pwa-info').addEventListener('click', async () => {
+            if (typeof window.instalarPwaJamLife === 'function' && await window.instalarPwaJamLife()) return;
             abrirModal('PWA Funcional & Conversão para APK', `
                 <p>O pacote <strong>jamlife-pwa.zip</strong> já inclui <code>manifest.json</code>, <code>sw.js</code>, ícones 192/512 e o script <code>iniciar-servidor.py</code>.</p>
                 <div class="lista-itens">
@@ -7216,8 +7217,23 @@
 
         // Registra Service Worker real quando rodando em localserver / HTTPS
         if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !window.__FM_SINGLE_FILE__) {
-            navigator.serviceWorker.register('./sw.js').catch(() => {});
+            navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
         }
+        let deferredInstallPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const btnPwa = $('#btn-pwa-info');
+            if (btnPwa) btnPwa.innerHTML = '<span>Instalar App JamLife (PWA)</span>';
+        });
+        window.instalarPwaJamLife = async () => {
+            if (!deferredInstallPrompt) return false;
+            deferredInstallPrompt.prompt();
+            const res = await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            if (res && res.outcome === 'accepted') mostrarToast('JamLife instalado no seu aparelho!');
+            return true;
+        };
     }
 
     inicializarEventosFixos();
