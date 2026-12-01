@@ -1,0 +1,304 @@
+/* ==========================================================================
+   JamLife · VITROLA 3D — HUD de jogo
+   ========================================================================== */
+.v3d {
+    --v3d-acc: #38bdf8;
+    --v3d-bg: rgba(6, 10, 22, 0.72);
+    --v3d-borda: rgba(148, 163, 184, 0.16);
+    --v3d-txt: #e2e8f0;
+    --v3d-mut: rgba(203, 213, 225, 0.62);
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    overflow: hidden;
+    background: #04050a;
+    color: var(--v3d-txt);
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+    animation: v3dEntrar 0.5s ease both;
+    touch-action: none;
+}
+.v3d.saindo { animation: v3dSair 0.4s ease forwards; pointer-events: none; }
+@keyframes v3dEntrar { from { opacity: 0; } to { opacity: 1; } }
+@keyframes v3dSair { to { opacity: 0; transform: scale(1.02); } }
+body.modo-vitrola-3d { overflow: hidden; }
+
+.v3d-css, .v3d-css > div { position: absolute; inset: 0; pointer-events: none; }
+.v3d-video { background: #000; }
+.v3d-video iframe { width: 100%; height: 100%; border: 0; display: block; pointer-events: none; }
+.v3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; cursor: grab; touch-action: none; }
+.v3d[data-cam="grua"] .v3d-canvas { cursor: grab; }
+.v3d.v3d-locked .v3d-canvas { cursor: none; }
+.v3d-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; mix-blend-mode: screen; }
+.v3d-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.55) 100%); }
+
+/* ---------- HUD ---------- */
+.v3d-hud { position: absolute; inset: 0; pointer-events: none; }
+.v3d-hud > * { transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.v3d-hud button, .v3d-hud input, .v3d-hud select, .v3d-hud a, .v3d-hud label, .v3d-panel { pointer-events: auto; }
+.v3d-hud kbd {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 1.5em; padding: 1px 5px; margin-left: 6px;
+    border-radius: 5px; border: 1px solid rgba(255, 255, 255, 0.2); border-bottom-width: 2px;
+    background: rgba(255, 255, 255, 0.07);
+    font: 700 0.62rem/1.4 'JetBrains Mono', monospace; color: rgba(226, 232, 240, 0.85);
+}
+.v3d-hud-off .v3d-top { opacity: 0; transform: translateY(-14px); }
+.v3d-hud-off .v3d-bottom, .v3d-hud-off .v3d-help { opacity: 0; transform: translateY(14px); }
+.v3d-hud-off .v3d-top *, .v3d-hud-off .v3d-bottom * { pointer-events: none; }
+
+.v3d-top {
+    position: absolute; top: 14px; left: 14px; right: 14px;
+    display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap;
+}
+.v3d-now {
+    display: flex; gap: 12px; align-items: center;
+    padding: 8px 14px 8px 8px; min-width: 0; max-width: min(420px, 100%);
+    border-radius: 16px; background: var(--v3d-bg); border: 1px solid var(--v3d-borda);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+.v3d-now-cover { width: 58px; height: 58px; border-radius: 10px; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 8px 18px rgba(0, 0, 0, 0.5); }
+.v3d-now-text { display: grid; min-width: 0; gap: 1px; }
+.v3d-kicker { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--v3d-acc); }
+.v3d-title { font-size: 1rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #f8fafc; }
+.v3d-artist { font-size: 0.78rem; color: var(--v3d-mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v3d-progress { height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.12); margin-top: 6px; overflow: hidden; }
+.v3d-progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--v3d-acc), #a855f7); border-radius: inherit; }
+.v3d-time { font: 600 0.62rem 'JetBrains Mono', monospace; color: var(--v3d-mut); margin-top: 2px; }
+
+.v3d-search {
+    position: relative; display: flex; align-items: center;
+    flex: 1 1 260px; max-width: 460px; height: 44px; padding: 0 4px 0 38px;
+    border-radius: 999px; background: var(--v3d-bg); border: 1px solid var(--v3d-borda);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.v3d-search:focus-within { border-color: var(--v3d-acc); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18); }
+.v3d-search svg { position: absolute; left: 13px; width: 16px; height: 16px; fill: none; stroke: var(--v3d-mut); stroke-width: 2; stroke-linecap: round; }
+.v3d-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #f1f5f9; font: inherit; font-size: 0.86rem; user-select: text; -webkit-user-select: text; }
+.v3d-search input::placeholder { color: rgba(203, 213, 225, 0.45); }
+.v3d-search kbd { margin-right: 6px; }
+.v3d-search button {
+    height: 34px; padding: 0 18px; border: 0; border-radius: 999px; cursor: pointer;
+    font: inherit; font-size: 0.8rem; font-weight: 800; color: #04101f;
+    background: linear-gradient(135deg, #f0f9ff, var(--v3d-acc));
+}
+.v3d-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; justify-content: flex-end; }
+.v3d-actions button, .v3d-deckbar button, .v3d-beat button {
+    display: inline-flex; align-items: center; height: 40px; padding: 0 14px;
+    border-radius: 12px; border: 1px solid var(--v3d-borda); cursor: pointer;
+    background: var(--v3d-bg); color: var(--v3d-txt);
+    font: inherit; font-size: 0.78rem; font-weight: 700;
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.v3d-actions button:hover, .v3d-deckbar button:hover, .v3d-beat button:hover { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.55); transform: translateY(-1px); }
+.v3d-actions .v3d-sair { border-color: rgba(244, 63, 94, 0.4); }
+.v3d-actions .v3d-sair:hover { background: rgba(244, 63, 94, 0.2); border-color: rgba(244, 63, 94, 0.8); }
+.v3d button.ativo { background: rgba(56, 189, 248, 0.22); border-color: var(--v3d-acc); color: #fff; }
+
+/* mira e prompts (modo pista) */
+.v3d-crosshair { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; opacity: 0; }
+.v3d-crosshair::before, .v3d-crosshair::after { content: ''; position: absolute; background: rgba(255, 255, 255, 0.85); border-radius: 2px; box-shadow: 0 0 4px rgba(0, 0, 0, 0.8); }
+.v3d-crosshair::before { left: 10px; top: 3px; width: 2px; height: 16px; }
+.v3d-crosshair::after { top: 10px; left: 3px; width: 16px; height: 2px; }
+.v3d[data-cam="grua"] .v3d-crosshair { opacity: 0; }
+.v3d-prompt { position: absolute; left: 50%; top: calc(50% + 34px); transform: translateX(-50%); font-weight: 700; font-size: 0.9rem; text-shadow: 0 2px 8px #000; white-space: nowrap; }
+.v3d-prompt:empty { display: none; }
+.v3d-tip {
+    position: absolute; left: 0; top: 0; padding: 6px 10px; border-radius: 8px;
+    background: rgba(2, 6, 23, 0.9); border: 1px solid rgba(56, 189, 248, 0.45);
+    font-size: 0.74rem; font-weight: 600; white-space: nowrap; opacity: 0; transition: opacity 0.12s ease !important;
+}
+.v3d-tip.on { opacity: 1; }
+.v3d-scratch {
+    position: absolute; left: 50%; top: 22%; transform: translateX(-50%) scale(0.9);
+    padding: 8px 16px; border-radius: 999px; background: rgba(2, 6, 23, 0.85); border: 1px solid var(--v3d-acc);
+    font: 800 0.82rem 'JetBrains Mono', monospace; letter-spacing: 0.06em; opacity: 0;
+}
+.v3d-scratch.on { opacity: 1; transform: translateX(-50%) scale(1); }
+.v3d-yt-erro {
+    position: absolute; left: 50%; top: 96px; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; max-width: calc(100% - 28px);
+    border-radius: 14px; background: rgba(76, 5, 25, 0.88); border: 1px solid rgba(244, 63, 94, 0.6);
+    font-size: 0.82rem; pointer-events: auto;
+}
+.v3d-yt-erro[hidden] { display: none; }
+.v3d-yt-erro a { color: #fff; font-weight: 800; white-space: nowrap; }
+.v3d-yt-erro button { border: 0; background: transparent; color: #fff; cursor: pointer; font-size: 0.9rem; }
+
+/* letra (legenda de karaokê) */
+.v3d-lyrics { position: absolute; left: 50%; bottom: 128px; transform: translateX(-50%); width: min(900px, 92vw); text-align: center; pointer-events: none; }
+.v3d-lyrics p { margin: 0; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95), 0 0 2px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v3d-lyrics .l-prev, .v3d-lyrics .l-next { font-size: calc(0.86rem * var(--v3d-letra-escala, 1)); color: rgba(226, 232, 240, 0.45); font-weight: 600; }
+.v3d-lyrics .l-cur { font-family: 'Syne', 'Plus Jakarta Sans', sans-serif; font-size: calc(clamp(1.1rem, 2.4vw, 1.9rem) * var(--v3d-letra-escala, 1)); font-weight: 800; color: #fff; padding: 2px 0; }
+.v3d-lyrics .l-cur.entra { animation: v3dLinha 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes v3dLinha { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.v3d.v3d-sem-letra .v3d-lyrics { display: none; }
+
+/* barra inferior: deck · hotbar de cenas · ritmo */
+.v3d-bottom {
+    position: absolute; left: 14px; right: 14px; bottom: 14px;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
+}
+.v3d-deckbar, .v3d-beat { display: flex; align-items: center; gap: 6px; }
+.v3d-deckbar .v3d-play { width: 46px; justify-content: center; font-size: 0.9rem; }
+.v3d-rpm { font: 700 0.7rem 'JetBrains Mono', monospace; color: var(--v3d-mut); padding: 0 6px; white-space: nowrap; text-shadow: 0 1px 6px #000; }
+.v3d-hotbar {
+    display: flex; gap: 4px; padding: 5px; border-radius: 16px;
+    background: var(--v3d-bg); border: 1px solid var(--v3d-borda);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+.v3d-hotbar button {
+    position: relative; display: grid; place-items: center; gap: 1px;
+    width: 58px; height: 58px; padding: 4px 2px; border-radius: 11px;
+    border: 1px solid transparent; background: rgba(255, 255, 255, 0.04); color: var(--v3d-txt);
+    cursor: pointer; font: inherit; transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.v3d-hotbar button:hover { background: rgba(255, 255, 255, 0.1); transform: translateY(-2px); }
+.v3d-hotbar button.ativo { background: linear-gradient(180deg, rgba(56, 189, 248, 0.32), rgba(56, 189, 248, 0.08)); border-color: var(--v3d-acc); box-shadow: 0 0 18px rgba(56, 189, 248, 0.35); }
+.v3d-hotbar kbd { position: absolute; top: 3px; left: 3px; margin: 0; min-width: 0; padding: 0 4px; font-size: 0.55rem; border-bottom-width: 1px; }
+.v3d-hotbar b { font-size: 1.05rem; line-height: 1; margin-top: 6px; }
+.v3d-hotbar span { font-size: 0.58rem; font-weight: 700; color: var(--v3d-mut); white-space: nowrap; max-width: 60px; overflow: hidden; text-overflow: ellipsis; }
+.v3d-hotbar button.ativo span { color: #fff; }
+.v3d-beat-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--v3d-acc); box-shadow: 0 0 14px var(--v3d-acc); opacity: 0.3; }
+.v3d-bpm { font: 800 0.74rem 'JetBrains Mono', monospace; white-space: nowrap; text-shadow: 0 1px 6px #000; }
+.v3d-help { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); font-size: 0.72rem; color: rgba(226, 232, 240, 0.7); text-shadow: 0 1px 6px #000; white-space: nowrap; pointer-events: none; }
+.v3d-help kbd { margin: 0 2px; }
+
+/* notificações estilo jogo */
+.v3d-toasts { position: absolute; top: 84px; left: 50%; transform: translateX(-50%); display: grid; gap: 6px; justify-items: center; pointer-events: none; }
+.v3d-toast {
+    padding: 8px 16px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+    background: rgba(2, 6, 23, 0.82); border: 1px solid rgba(56, 189, 248, 0.45);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); animation: v3dToast 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.v3d-toast.aviso { border-color: rgba(245, 158, 11, 0.7); }
+.v3d-toast.saindo { opacity: 0; transform: translateY(-8px); }
+@keyframes v3dToast { from { opacity: 0; transform: translateY(-10px) scale(0.96); } to { opacity: 1; transform: none; } }
+
+/* joystick virtual (toque, modo pista) */
+.v3d-joy { position: absolute; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.06); opacity: 0; pointer-events: none; }
+.v3d-joy.on { opacity: 1; }
+.v3d-joy i { position: absolute; left: 30px; top: 30px; width: 46px; height: 46px; border-radius: 50%; background: rgba(56, 189, 248, 0.55); box-shadow: 0 0 18px rgba(56, 189, 248, 0.6); }
+
+/* mesa de luz */
+.v3d-panel {
+    position: absolute; top: 14px; right: 14px; bottom: 14px; width: min(380px, calc(100% - 28px));
+    display: flex; flex-direction: column;
+    border-radius: 18px; background: rgba(5, 9, 20, 0.92); border: 1px solid rgba(56, 189, 248, 0.3);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    animation: v3dPainel 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.v3d-panel[hidden] { display: none; }
+@keyframes v3dPainel { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+.v3d-panel header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--v3d-borda); }
+.v3d-panel header strong { font-size: 0.95rem; letter-spacing: 0.04em; }
+.v3d-panel header button { border: 0; background: transparent; color: var(--v3d-txt); font-size: 1rem; cursor: pointer; }
+.v3d-panel-body { overflow-y: auto; padding: 12px 16px 16px; display: grid; gap: 14px; user-select: text; }
+.v3d-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; font-size: 0.8rem; font-weight: 600; }
+.v3d-row input[type="range"], .v3d-row select { grid-column: 1 / -1; width: 100%; accent-color: var(--v3d-acc); }
+.v3d-row select { padding: 7px 10px; border-radius: 10px; border: 1px solid var(--v3d-borda); background: rgba(255, 255, 255, 0.05); color: var(--v3d-txt); font: inherit; }
+.v3d-row select option { background: #0b1222; }
+.v3d-row output { font: 700 0.72rem 'JetBrains Mono', monospace; color: var(--v3d-acc); }
+.v3d-group { display: grid; gap: 8px; }
+.v3d-group > span { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--v3d-mut); }
+.v3d-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.v3d-chips button, .v3d-tog, .v3d-cor {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px;
+    border: 1px solid var(--v3d-borda); background: rgba(255, 255, 255, 0.05); color: var(--v3d-txt);
+    font: inherit; font-size: 0.74rem; font-weight: 600; cursor: pointer;
+}
+.v3d-chips button[style] { background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
+.v3d-chips button.ativo { outline: 2px solid #fff; outline-offset: 1px; }
+.v3d-tog input { accent-color: var(--v3d-acc); }
+.v3d-tog:has(input:checked) { border-color: rgba(56, 189, 248, 0.6); background: rgba(56, 189, 248, 0.14); }
+.v3d-cor input { width: 26px; height: 20px; padding: 0; border: 0; background: none; cursor: pointer; }
+.v3d-keys { margin: 0; font-size: 0.72rem; line-height: 1.6; color: var(--v3d-mut); }
+.v3d-keys b { color: var(--v3d-txt); }
+
+/* tela de carregamento */
+.v3d-loading { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #0b1730, #03050b 70%); z-index: 5; transition: opacity 0.6s ease, visibility 0.6s ease; }
+.v3d.pronto .v3d-loading { opacity: 0; visibility: hidden; }
+.v3d-loading-box { display: grid; gap: 14px; justify-items: center; width: min(360px, 80vw); }
+.v3d-loading-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.6rem; letter-spacing: 0.24em; }
+.v3d-loading-logo b { color: var(--v3d-acc); }
+.v3d-loading-bar { width: 100%; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.v3d-loading-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--v3d-acc), #a855f7); transition: width 0.25s ease; }
+.v3d-loading-tip { color: var(--v3d-mut); font-size: 0.78rem; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1420px) {
+    .v3d-hotbar button { width: 52px; }
+    .v3d-hotbar span { display: none; }
+    .v3d-hotbar b { margin-top: 8px; font-size: 1.15rem; }
+    .v3d-beat kbd { display: none; }
+}
+@media (max-width: 1180px) {
+    .v3d-actions button { padding: 0 11px; }
+    .v3d-actions kbd, .v3d-search kbd { display: none; }
+    .v3d-hotbar button { width: 52px; }
+    .v3d-hotbar span { display: none; }
+    .v3d-hotbar b { margin-top: 8px; font-size: 1.15rem; }
+}
+@media (max-width: 860px) {
+    .v3d-top { top: 8px; left: 8px; right: 8px; gap: 6px; }
+    .v3d-now { flex: 1 1 100%; max-width: none; padding: 6px 12px 6px 6px; }
+    .v3d-now-cover { width: 46px; height: 46px; }
+    .v3d-search { flex: 1 1 100%; max-width: none; height: 40px; }
+    .v3d-actions { flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; margin: 0; }
+    .v3d-actions::-webkit-scrollbar { display: none; }
+    .v3d-actions button { flex-shrink: 0; height: 36px; }
+    .v3d-bottom { left: 8px; right: 8px; bottom: 8px; flex-wrap: wrap; justify-content: center; }
+    .v3d-hotbar { order: -1; flex: 1 1 100%; overflow-x: auto; scrollbar-width: none; }
+    .v3d-hotbar::-webkit-scrollbar { display: none; }
+    .v3d-hotbar button { flex-shrink: 0; width: 46px; height: 46px; }
+    .v3d-help { display: none; }
+    .v3d-deckbar button, .v3d-beat button { height: 36px; padding: 0 10px; border-radius: 10px; }
+    .v3d-bottom kbd { display: none; }
+    .v3d-lyrics { bottom: 160px; }
+    .v3d-lyrics .l-prev, .v3d-lyrics .l-next { display: none; }
+    .v3d-toasts { top: auto; bottom: 200px; }
+    .v3d-yt-erro { top: 170px; }
+    .v3d-panel { top: 8px; right: 8px; bottom: 8px; width: calc(100% - 16px); }
+}
+@media (max-width: 480px) {
+    .v3d-rpm { display: none; }
+    .v3d-bpm { font-size: 0.66rem; }
+    .v3d-bottom { gap: 6px; }
+}
+@media (max-height: 520px) {
+    .v3d-now-cover { width: 40px; height: 40px; }
+    .v3d-progress, .v3d-time, .v3d-kicker { display: none; }
+    .v3d-lyrics { bottom: 90px; }
+    .v3d-lyrics .l-prev, .v3d-lyrics .l-next { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .v3d, .v3d-toast, .v3d-lyrics .l-cur.entra, .v3d-panel { animation: none !important; }
+}
+
+/* O site fica atrás do palco: não precisa ser pintado (economiza GPU para a cena 3D) */
+body.modo-vitrola-3d > :not(.v3d):not(#toast-container):not(script) { visibility: hidden !important; }
+
+/* Na cabine e na órbita a vitrola ocupa a parte de baixo: a letra sobe para baixo do HUD */
+.v3d[data-cam="cabine"] .v3d-lyrics, .v3d[data-cam="orbita"] .v3d-lyrics { bottom: auto; top: 128px; }
+@media (max-width: 860px) {
+    .v3d[data-cam="cabine"] .v3d-lyrics, .v3d[data-cam="orbita"] .v3d-lyrics { top: 196px; }
+}
+
+/* Diretor de luz: roteiro da música (seções) sob a barra de progresso + trecho atual */
+.v3d-roteiro { position: relative; height: 5px; margin-top: 4px; border-radius: 3px; background: rgba(255, 255, 255, 0.06); overflow: hidden; display: none; }
+.v3d.v3d-com-roteiro .v3d-roteiro { display: block; }
+.v3d-roteiro i { position: absolute; top: 0; bottom: 0; opacity: 0.75; border-right: 1px solid rgba(2, 6, 23, 0.8); }
+.v3d-roteiro b { position: absolute; top: -1px; width: 2px; height: 7px; background: #fff; box-shadow: 0 0 4px #fff; }
+.v3d-secao {
+    display: none; padding: 4px 10px; border-radius: 999px;
+    font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+    color: #fff; background: rgba(2, 6, 23, 0.8); border: 1px solid var(--c, #38bdf8); box-shadow: inset 0 0 12px var(--c, #38bdf8);
+}
+.v3d.v3d-com-roteiro .v3d-secao:not(:empty) { display: inline-block; }
+@media (max-width: 480px) { .v3d-secao { font-size: 0.6rem; padding: 3px 8px; } }

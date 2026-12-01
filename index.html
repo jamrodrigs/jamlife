@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0c1424">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="JamLife">
+    <title>JamLife — Sistema Pessoal &amp; Navegador</title>
+
+    <!-- Pré-carregamento e importação de fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;600;700&family=Syne:wght@600;700;800&family=Turret+Road:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Manifesto PWA e folha de estilos -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="img/perfil-fm.jpg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="vitrola3d.css">
+    <!-- CSS customizado codado pelo usuário ao vivo -->
+    <style id="jamlife-custom-css"></style>
+</head>
+
+<body>
+    <!-- Animação fluida de fundo estilo Gemini (ondas suaves de luz e névoa) -->
+    <div id="gemini-ambient-bg" class="gemini-ambient-bg" aria-hidden="true">
+        <span class="gem-wave gw-1"></span>
+        <span class="gem-wave gw-2"></span>
+        <span class="gem-wave gw-3"></span>
+    </div>
+    <!-- Palco 3D Azul: Fotos de Cantores + Frases Motivacionais de Fundo -->
+    <div id="stage-3d-backdrop" class="stage-3d-backdrop" aria-hidden="true">
+        <div class="gem-grid-3d"></div>
+        <!-- Camada 3D dinâmica: Capa do Álbum lida a partir do título do vídeo/música -->
+        <div id="album-bg-stage" class="album-bg-stage" aria-hidden="true">
+            <img id="album-bg-blur" class="album-bg-blur" src="" alt="">
+            <div id="album-bg-card" class="album-bg-card">
+                <img id="album-bg-cover" class="album-bg-cover" src="" alt="">
+                <div class="album-bg-meta">
+                    <span id="album-bg-label">CAPA DO ÁLBUM</span>
+                    <strong id="album-bg-title"></strong>
+                </div>
+            </div>
+        </div>
+
+        <div id="stage-3d-camera" class="stage-3d-camera">
+            <!-- Fotos 3D flutuantes de cantores lendários -->
+            <div class="singer-3d-card sc-1"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Michael_Jackson_performing,_1987.jpg" onerror="this.parentElement.style.display='none'" alt="" loading="lazy"><span>MICHAEL JACKSON</span></div>
+            <div class="singer-3d-card sc-2"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Phil_Collins_-_Royal_Albert_Hall_-_Wednesday_7th_June_2017_PhilCollinsRAH070617-7_(35215802066).jpg" onerror="this.parentElement.style.display='none'" alt="" loading="lazy"><span>PHIL COLLINS</span></div>
+            <div class="singer-3d-card sc-3"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Whitney_Houston_Welcome_Heroes_6.JPEG" onerror="this.parentElement.style.display='none'" alt="" loading="lazy"><span>WHITNEY HOUSTON</span></div>
+            <div class="singer-3d-card sc-4"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Prince_at_Coachella_001_(upres_retouch).jpg" onerror="this.parentElement.style.display='none'" alt="" loading="lazy"><span>PRINCE</span></div>
+            <div class="singer-3d-card sc-5"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Freddie_Mercury_at_Live_Aid_(1985).jpg" onerror="this.parentElement.style.display='none'" alt="" loading="lazy"><span>FREDDIE MERCURY</span></div>
+            <div class="singer-3d-card sc-6"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Stevie_Wonder_performs.jpg" onerror="this.parentElement.style.display='none'" alt="" loading="lazy"><span>STEVIE WONDER</span></div>
+            <div class="singer-3d-card sc-7"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Madonna_performing_Human_Nature_4.jpg" onerror="this.parentElement.style.display='none'" alt="" loading="lazy"><span>MADONNA</span></div>
+            <div class="singer-3d-card sc-8"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Paul_McCartney_performing_%22Live_and_Let_Die%22_on_the_Got_Back_tour_at_Camping_World_Stadium_in_Orlando,_Florida,_28_May_2022.jpg" onerror="this.parentElement.style.display='none'" alt="" loading="lazy"><span>PAUL McCARTNEY</span></div>
+            <div class="singer-3d-card sc-9"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/David_Bowie_-_Zagreb.jpg" onerror="this.parentElement.style.display='none'" alt="" loading="lazy"><span>DAVID BOWIE</span></div>
+            <div class="singer-3d-card sc-10"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Elton_John_performing,_2008_1.jpg" onerror="this.parentElement.style.display='none'" alt="" loading="lazy"><span>ELTON JOHN</span></div>
+
+            <!-- Frases motivacionais cinéticas de fundo -->
+            <div class="bg-quotes-3d">
+                <div class="bg-quote-track qt-1">
+                    <span>DON'T STOP 'TIL YOU GET ENOUGH</span><i>✦</i>
+                    <span>DISCIPLINA TRANSFORMA TALENTO EM LEGADO</span><i>✦</i>
+                    <span>KEEP THE FAITH</span><i>✦</i>
+                    <span>CADA ACORDE CONSTRÓI O FUTURO</span><i>✦</i>
+                    <span>DON'T STOP 'TIL YOU GET ENOUGH</span><i>✦</i>
+                    <span>DISCIPLINA TRANSFORMA TALENTO EM LEGADO</span><i>✦</i>
+                </div>
+                <div class="bg-quote-track qt-2">
+                    <span>THE SHOW MUST GO ON</span><i>✦</i>
+                    <span>CONSISTÊNCIA VENCE O CAOS</span><i>✦</i>
+                    <span>I CAN FEEL IT COMING IN THE AIR TONIGHT</span><i>✦</i>
+                    <span>O PALCO É SEU</span><i>✦</i>
+                    <span>THE SHOW MUST GO ON</span><i>✦</i>
+                    <span>CONSISTÊNCIA VENCE O CAOS</span><i>✦</i>
+                </div>
+                <div class="bg-quote-track qt-3">
+                    <span>MAKE THAT CHANGE</span><i>✦</i>
+                    <span>TOQUE MAIS ALTO · SONHE MAIOR</span><i>✦</i>
+                    <span>GREATNESS IS BUILT EVERY SINGLE DAY</span><i>✦</i>
+                    <span>CRIE ALGO QUE O MUNDO NÃO ESQUEÇA</span><i>✦</i>
+                    <span>MAKE THAT CHANGE</span><i>✦</i>
+                    <span>TOQUE MAIS ALTO · SONHE MAIOR</span><i>✦</i>
+                </div>
+            </div>
+        </div>
+        <!-- Partículas azuis em elevação -->
+        <div class="blue-particles">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+    <!-- /Palco 3D Azul -->
+    <!-- Show de Holofotes de Palco + Espectro Reativo à Música -->
+    <div id="club-lights-layer" class="club-lights-layer" aria-hidden="true">
+        <div id="stage-strobe-flash" class="stage-strobe-flash"></div>
+        <div class="stage-lasers" aria-hidden="true">
+            <span class="laser-ray l1"></span>
+            <span class="laser-ray l2"></span>
+            <span class="laser-ray l3"></span>
+            <span class="laser-ray l4"></span>
+            <span class="laser-ray l5"></span>
+        </div>
+        <div class="stage-pulse-rings" aria-hidden="true">
+            <span class="pulse-ring pr1"></span>
+            <span class="pulse-ring pr2"></span>
+        </div>
+        <div class="stage-beams">
+            <span class="stage-beam beam-1"></span>
+            <span class="stage-beam beam-2"></span>
+            <span class="stage-beam beam-3"></span>
+            <span class="stage-beam beam-4"></span>
+        </div>
+        <span class="club-orb orb-1"></span>
+        <span class="club-orb orb-2"></span>
+        <span class="club-orb orb-3"></span>
+        <div id="club-spectrum" class="club-spectrum"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+
+    <!-- ================= LOADER ESTILO DISNEY+ (ANEL COMETA CIANO) ================= -->
+    <div id="jamlife-loader" class="jamlife-loader" aria-live="polite" aria-label="Carregando JamLife">
+        <div class="disney-comet-spinner" aria-hidden="true">
+            <span class="comet-ring"></span>
+            <span class="comet-tip"></span>
+        </div>
+        <span class="loader-label">JamLife</span>
+    </div>
+
+    <!-- ================= TELA 0: LANDING PAGE ESTILO DISNEY+ ================= -->
+    <section id="tela-landing" class="tela-landing" aria-label="Boas-vindas JamLife">
+        <div class="landing-bg-wrap" aria-hidden="true">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Michael_Jackson_performing,_1987.jpg" onerror="this.parentElement.style.display='none'" alt="" class="landing-bg-img">
+            <div class="landing-bg-scrim"></div>
+        </div>
+
+        <header class="landing-nav">
+            <span class="landing-brand">JamLife<span class="landing-plus">+</span></span>
+            <div style="display:flex;gap:10px;align-items:center;">
+                <button type="button" id="btn-landing-preview" class="btn o1 btn-sm">Modo Preview</button>
+                <button type="button" id="btn-landing-entrar-topo" class="btn t-mj btn-sm">Entrar</button>
+            </div>
+        </header>
+
+        <div class="landing-hero">
+            <span class="brand-mark">Pessoal · Canal FM · Teclado</span>
+            <h1 class="landing-headline">Organize <em>sua vida.</em></h1>
+            <p class="landing-sub">Calendário, quadros, planilhas de acervo, repertório do teclado e seu radar de fontes no mesmo painel.</p>
+
+            <div class="landing-single-cta" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+                <button type="button" id="btn-landing-login-pessoal" class="btn c1">
+                    <span>Entrar no JamLife</span>
+                    <span class="dot" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </span>
+                </button>
+                <button type="button" id="btn-google-landing" class="btn o1">Entrar com Google</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TELA 1: LOGIN ESTILO FALSE SAINT ================= -->
+    <section id="tela-login" class="tela-login fs-login oculto" aria-label="Autenticação JamLife">
+        <div class="fs-grain" aria-hidden="true"></div>
+        <div class="fs-crimson-glow" aria-hidden="true"></div>
+        <div id="fs-cursor-dot" class="fs-cursor-dot" aria-hidden="true"></div>
+
+        <!-- HUD Superior estilo False Saint -->
+        <header class="fs-hud-top">
+            <span class="fs-brand-tag">✦ JamLife</span>
+            <div class="fs-hud-actions">
+                <button type="button" id="btn-abrir-banco" class="fs-hud-link">Banco de Perguntas</button>
+                <button type="button" id="btn-google-login" class="fs-hud-link">Entrar com Google</button>
+                <button type="button" id="btn-acesso-rapido" class="fs-hud-crimson">Modo Preview</button>
+            </div>
+        </header>
+
+        <!-- Palco Central: Tipografia monumental JAM / LIFE + Retrato com Parallax & Glitch -->
+        <div class="fs-center-stage">
+            <span class="fs-giant-word fs-left" aria-hidden="true">JAM</span>
+
+            <figure id="fs-portrait-wrap" class="fs-portrait-wrap">
+                <span class="fs-orbit-ring or-1" aria-hidden="true"></span>
+                <span class="fs-orbit-ring or-2" aria-hidden="true"></span>
+                <img src="img/perfil-tecladista.jpg" alt="Foto no palco tocando teclado" class="fs-portrait-img">
+                <img src="img/perfil-tecladista.jpg" alt="" class="fs-portrait-glitch" aria-hidden="true">
+                <div class="fs-scanlines" aria-hidden="true"></div>
+            </figure>
+
+            <span class="fs-giant-word fs-right" aria-hidden="true">LIFE</span>
+        </div>
+
+        <!-- Rodapé HUD + Formulário de Verificação Pessoal -->
+        <footer class="fs-hud-bottom">
+            <div class="fs-date-meta">
+                <strong>Acesso Privado</strong>
+                <span>Pessoal · FM Group</span>
+            </div>
+
+            <form id="form-login" class="fs-verify-bar" autocomplete="off">
+                <div class="fs-q-row">
+                    <span id="login-pergunta-num" class="fs-q-badge">Pergunta #1</span>
+                    <label id="login-pergunta-texto" for="login-resposta" class="fs-q-text"></label>
+                    <button type="button" id="btn-trocar-pergunta" class="fs-hud-link">Trocar</button>
+                </div>
+                <div class="fs-input-row">
+                    <input
+                        type="text"
+                        id="login-resposta"
+                        class="fs-input"
+                        placeholder="Digite sua resposta..."
+                        required
+                    >
+                    <button type="submit" class="fs-submit-btn">Entrar →</button>
+                </div>
+                <p id="login-feedback" class="feedback-msg" role="status" aria-live="polite"></p>
+            </form>
+        </footer>
+    </section>
+
+    <!-- ================= TELA 2: PERFIS (ESTILO NETFLIX) ================= -->
+    <section id="tela-seletor" class="tela-seletor oculto" aria-label="Escolha o perfil JamLife">
+        <div class="netflix-wrap">
+            <header class="netflix-header">
+                <span class="brand-mark">JamLife OS</span>
+                <h1>Qual perfil abrir agora?</h1>
+            </header>
+
+            <div class="netflix-perfis" role="list">
+                <button type="button" class="perfil-tile" data-escolher-secao="pessoal" role="listitem">
+                    <span class="perfil-avatar-box">
+                        <img src="img/perfil-tecladista.jpg" alt="Perfil Pessoal" class="perfil-avatar-img">
+                    </span>
+                    <span class="perfil-nome">VIDA PESSOAL</span>
+                    <span class="perfil-sub">Trello · Notícias · Wishlist</span>
+                </button>
+
+                <button type="button" class="perfil-tile" data-escolher-secao="profissional" role="listitem">
+                    <span class="perfil-avatar-box">
+                        <img src="img/perfil-fm.jpg" alt="Perfil Profissional Canal FM" class="perfil-avatar-img">
+                    </span>
+                    <span class="perfil-nome">VIDA PROFISSIONAL / FM GROUP</span>
+                    <span class="perfil-sub">Canal FM · Planilhas · Tecladista</span>
+                </button>
+            </div>
+
+            <footer class="netflix-acoes">
+                <button type="button" id="btn-voltar-login" class="btn o1 btn-sm">Bloquear sessão</button>
+            </footer>
+        </div>
+    </section>
+
+    <!-- ================= TELA 3: SHELL SO / NAVEGADOR JAMLIFE ================= -->
+    <div id="app-shell" class="app-shell oculto">
+        <div id="menu-backdrop" class="menu-backdrop" aria-hidden="true"></div>
+
+        <!-- Menu lateral (gaveta que abre para a direita) -->
+        <aside id="menu-lateral" class="menu-lateral" aria-label="Menu de aplicativos JamLife">
+            <div class="menu-topo">
+                <div class="menu-marca">
+                    <img id="menu-avatar-img" src="img/perfil-tecladista.jpg" alt="JamLife" class="menu-avatar">
+                    <div>
+                        <strong class="brand-title">JamLife</strong>
+                        <small id="menu-secao-label" class="muted">Pessoal</small>
+                    </div>
+                </div>
+                <button type="button" id="btn-fechar-menu" class="btn-icone" aria-label="Fechar menu">✕</button>
+            </div>
+
+            <div class="secao-switch" role="group" aria-label="Alternar perfil">
+                <button type="button" id="switch-pessoal" class="switch-btn ativo" data-switch-secao="pessoal">Pessoal</button>
+                <button type="button" id="switch-profissional" class="switch-btn" data-switch-secao="profissional">Profissional</button>
+            </div>
+
+            <nav id="menu-nav" class="menu-nav" aria-label="Aplicativos da seção"></nav>
+
+            <footer class="menu-rodape">
+                <button type="button" id="btn-abrir-aparencia-menu" class="btn t-matrix btn-sm btn-full" style="margin-bottom:6px;">&gt; aparência / css</button>
+                <button type="button" id="btn-notificacoes" class="btn-menu-acao">
+                    <span id="txt-notif-status">Ativar notificações PWA</span>
+                </button>
+                <button type="button" id="btn-testar-notif" class="btn-menu-acao">
+                    <span>Testar alerta de lembrete</span>
+                </button>
+                <button type="button" id="btn-google-menu" class="btn-menu-acao">
+                    <span>Entrar com Google (Sincronizar)</span>
+                </button>
+                <button type="button" id="btn-pwa-info" class="btn-menu-acao">
+                    <span>PWA / Gerar APK</span>
+                </button>
+                <button type="button" id="btn-sair" class="btn-menu-acao btn-perigo-texto">
+                    <span>Bloquear sessão</span>
+                </button>
+            </footer>
+        </aside>
+
+        <!-- Janela principal estilo Navegador / Sistema Operacional -->
+        <div class="conteudo-wrap">
+            <!-- Barra de Abas estilo Navegador -->
+            <div class="browser-tabs-bar" role="tablist" aria-label="Abas abertas no JamLife">
+                <button type="button" id="btn-abrir-menu" class="btn-icone" aria-label="Abrir menu lateral" aria-expanded="false" title="Apps e Menu">☰</button>
+                <div id="browser-tabs-list" class="browser-tabs-list"></div>
+                <button type="button" id="btn-nova-aba-launcher" class="btn-icone" title="Abrir nova aba / aplicativo" aria-label="Abrir nova aba">+</button>
+            </div>
+
+            <!-- Barra de Endereço / Comando estilo Navegador + SO -->
+            <header class="topbar">
+                <div class="win-nav-btns" role="group" aria-label="Histórico de navegação">
+                    <button type="button" id="btn-nav-back" class="btn-icone win-nav-btn" title="Voltar" aria-label="Voltar">←</button>
+                    <button type="button" id="btn-nav-fwd" class="btn-icone win-nav-btn" title="Avançar" aria-label="Avançar">→</button>
+                </div>
+                <form id="form-omnibox" class="omnibox-form" autocomplete="off">
+                    <span class="omnibox-lock" aria-hidden="true">⌘</span>
+                    <input
+                        type="text"
+                        id="omnibox-input"
+                        class="omnibox-input"
+                        value="jamlife://pessoal/inicio"
+                        placeholder="Digite um app (trello, noticias, css, tecladista) ou pesquise..."
+                        aria-label="Barra de endereço e comandos JamLife"
+                    >
+                    <button type="submit" class="btn-ghost" title="Ir / Executar">Ir</button>
+                </form>
+
+                <div class="topbar-dir">
+                    <span id="topbar-titulo" class="oculto">Início</span>
+                    <span id="topbar-subtitulo" class="oculto">JamLife</span>
+                    <time id="relogio-topo" class="relogio-min"></time>
+                    <button type="button" id="btn-phil-topbar" class="btn t-phil btn-sm" title="Clique para a virada de bateria do Phil Collins">
+                        <img src="https://media.tenor.com/hWCZEZkLJiEAAAAM/phil-collins-genesis.gif" data-fallback="img/phil-drums.gif" alt="" class="btn-bg-gif" aria-hidden="true">
+                        <span class="btn-fg-label"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="7"/><path d="M5 14v3c0 2.2 3.1 4 7 4s7-1.8 7-4v-3"/><path d="M4 5l6 5M20 5l-6 5"/></svg><span>Phil</span></span>
+                    </button>
+                    <button type="button" id="btn-player-topbar" class="btn c4 btn-sm" title="Abrir Player YouTube + Modo Boate">Player</button>
+                    <button type="button" id="btn-vitrola-topo" class="btn t-synth btn-sm" title="Desativar o site e abrir Modo Vitrola Audio-Technica 3D + Luzes">Vitrola 3D</button>
+                    <button type="button" id="btn-desempenho-topo" class="btn o1 btn-sm" title="Ativar/desativar Modo Desempenho (remove blurs e animações)">Desempenho</button>
+                    <button type="button" id="btn-aparencia-topo" class="btn t-matrix btn-sm">&gt; css</button>
+                    <button type="button" id="btn-google-topbar" class="btn o1 btn-sm" title="Logar com Google para sincronizar celular e PC">Entrar com Google</button>
+                    <button type="button" id="btn-trocar-secao-topo" class="btn t-mj btn-sm">Profissional</button>
+                </div>
+            </header>
+
+            <!-- Área de conteúdo da aba ativa -->
+            <main id="app-main" class="app-main" tabindex="-1"></main>
+
+            <!-- Dock estilo SO na base (ícones SVG) -->
+            <nav class="os-dock" aria-label="Dock de acesso rápido">
+                <button type="button" class="dock-btn" data-dock-app="inicio" title="Quadro Trello & Calendário">
+                    <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v11"/></svg>
+                    <small>Trello</small>
+                </button>
+                <button type="button" class="dock-btn" data-dock-app="noticias" title="Notícias Inteligentes">
+                    <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg>
+                    <small>Notícias</small>
+                </button>
+                <button type="button" class="dock-btn" data-dock-app="wishlist" data-dock-sec="pessoal" title="Wishlist">
+                    <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>
+                    <small>Wishlist</small>
+                </button>
+                <button type="button" class="dock-btn" data-dock-app="musica" data-dock-sec="pessoal" title="Música & YouTube">
+                    <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3ZM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"/></svg>
+                    <small>Música</small>
+                </button>
+                <button type="button" class="dock-btn" data-dock-app="cronograma" data-dock-sec="profissional" title="Moonwalk & Canal FM">
+                    <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <small>Moonwalk</small>
+                </button>
+                <button type="button" class="dock-btn" data-dock-app="tecladista" data-dock-sec="profissional" title="Teclado & Palco">
+                    <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 5v8M10 5v8M14 5v8M18 5v8M8 13v6M12 13v6M16 13v6"/></svg>
+                    <small>Teclado</small>
+                </button>
+                <button type="button" class="dock-btn" data-dock-app="aparencia" title="Aparência & CSS">
+                    <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-5-4.5-8.6-10-8.6Z"/></svg>
+                    <small>CSS</small>
+                </button>
+                <button type="button" class="dock-btn" data-dock-app="configuracoes" title="Configurações do Site e Microfone">
+                    <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <small>Config</small>
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- ================= JUMPSCARE PHIL COLLINS (LOGO BATERIA + ESPECTRO + YOUTUBE) ================= -->
+    <div id="phil-jumpscare-overlay" class="phil-jumpscare-overlay oculto" role="dialog" aria-modal="true" aria-label="Phil Collins - In the Air Tonight">
+        <div class="jumpscare-flash" aria-hidden="true"></div>
+        <!-- Espectro de barras dinâmico atrás do vídeo -->
+        <div class="jumpscare-spectrum" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+        <!-- Transição de entrada com desenho/logo do Phil Collins tocando bateria -->
+        <div id="phil-intro-splash" class="phil-intro-splash oculto" aria-hidden="true">
+            <svg viewBox="0 0 180 140" width="160" height="124" class="phil-drum-logo">
+                <circle cx="90" cy="36" r="18" fill="none" stroke="#fff" stroke-width="3.2"/>
+                <path d="M74 30 C76 20, 84 18, 90 22 C96 18, 104 20, 106 30" fill="none" stroke="#ff7a3d" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M62 84 C64 62, 116 62, 118 84" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+                <line x1="62" y1="74" x2="36" y2="52" stroke="#ffd23d" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="118" y1="74" x2="144" y2="52" stroke="#ffd23d" stroke-width="3.5" stroke-linecap="round"/>
+                <ellipse cx="42" cy="96" rx="22" ry="10" fill="none" stroke="#38bdf8" stroke-width="3"/>
+                <ellipse cx="90" cy="102" rx="24" ry="11" fill="none" stroke="#ec4899" stroke-width="3"/>
+                <ellipse cx="138" cy="96" rx="22" ry="10" fill="none" stroke="#2ee6c5" stroke-width="3"/>
+                <line x1="20" y1="96" x2="20" y2="122" stroke="#38bdf8" stroke-width="2.5"/>
+                <line x1="64" y1="96" x2="64" y2="122" stroke="#38bdf8" stroke-width="2.5"/>
+                <line x1="66" y1="102" x2="66" y2="128" stroke="#ec4899" stroke-width="2.5"/>
+                <line x1="114" y1="102" x2="114" y2="128" stroke="#ec4899" stroke-width="2.5"/>
+                <line x1="116" y1="96" x2="116" y2="122" stroke="#2ee6c5" stroke-width="2.5"/>
+                <line x1="160" y1="96" x2="160" y2="122" stroke="#2ee6c5" stroke-width="2.5"/>
+            </svg>
+            <span class="phil-intro-text">PHIL COLLINS · MONTREUX ’04</span>
+        </div>
+
+        <div class="jumpscare-top-actions">
+            <a href="https://www.youtube.com/watch?v=KTBMmAd7CjY" target="_blank" rel="noopener noreferrer" class="jumpscare-alt-btn">Abrir no YouTube ↗</a>
+            <button type="button" id="btn-fechar-jumpscare" class="jumpscare-close-btn" aria-label="Fechar vídeo">✕ Fechar (ESC)</button>
+        </div>
+
+        <div id="jumpscare-stage" class="jumpscare-stage jumpscare-glow-pulse">
+            <div id="phil-yt-stage" class="video-embed-wrap"></div>
+        </div>
+    </div>
+
+    <!-- ================= MINI PLAYER YOUTUBE + MODO BOATE ================= -->
+    <aside id="yt-club-player" class="yt-club-player oculto" aria-label="Player de música YouTube">
+        <header class="yt-player-head">
+            <div style="min-width:0;">
+                <strong id="yt-player-title" style="font-size:0.8rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Now Playing</strong>
+                <small id="yt-player-artist" class="muted" style="font-size:0.7rem;">YouTube</small>
+            </div>
+            <div style="display:flex;gap:4px;align-items:center;">
+                <button type="button" id="btn-toggle-boate" class="btn-ghost" title="Abrir Controladora de Luzes de Palco">Luzes</button>
+                <button type="button" id="btn-dmx-mini" class="btn-ghost" title="Parâmetros Avançados de Iluminação">Parâmetros Avançados</button>
+                <button type="button" id="btn-fechar-player" class="btn-ghost" aria-label="Fechar player">✕</button>
+            </div>
+        </header>
+        <div id="yt-player-frame" class="yt-player-frame"></div>
+        <div class="yt-keys-hint">Teclas luz: <strong>W</strong> Piscar · <strong>A/D</strong> Varrer · <strong>S</strong> Modo · <strong>Q</strong> Cor · <strong>E</strong> Bass · <strong>B</strong> Blackout</div>
+        <div class="yt-player-sync">
+            <button type="button" id="btn-sync-tap" class="btn-ghost" title="Clique no ritmo da música para cravar o BPM">Tap <strong id="sync-bpm-label">105</strong> BPM</button>
+            <button type="button" id="btn-sync-mic" class="btn-ghost" title="Usar microfone/áudio ambiente para reagir às frequências reais">Áudio Real</button>
+            <button type="button" id="btn-sync-mode" class="btn-ghost" title="Alternar intensidade dos holofotes">Palco</button>
+        </div>
+    </aside>
+
+    <!-- ================= CONTROLADORA DE LUZES DE PALCO (DMX / PARÂMETROS AVANÇADOS) ================= -->
+    <aside id="dmx-controller-panel" class="dmx-controller-panel oculto" role="dialog" aria-label="Controladora de Luzes de Palco">
+        <header class="dmx-head">
+            <div>
+                <span class="pill pill-teal">MESA DMX · PALCO</span>
+                <strong>Controladora de Luzes</strong>
+            </div>
+            <button type="button" id="btn-fechar-dmx" class="btn-icone" aria-label="Fechar controladora">✕</button>
+        </header>
+        <div class="dmx-body">
+            <div class="dmx-row-btns">
+                <button type="button" id="dmx-toggle-power" class="btn c4 btn-sm">Ligar / Desligar</button>
+                <button type="button" data-captura-pc class="btn c4 btn-sm" aria-pressed="false">Áudio do PC (fone)</button>
+                <button type="button" id="dmx-toggle-mic" class="btn o1 btn-sm">Microfone</button>
+                <button type="button" id="dmx-tap-bpm" class="btn o1 btn-sm">Tap <strong id="dmx-bpm-val">105</strong> BPM</button>
+            </div>
+
+            <!-- Presets Criativos de Energia Musical -->
+            <div class="campo-grupo">
+                <label>Presets de Atmosfera Musical</label>
+                <div class="dmx-row-btns">
+                    <button type="button" class="luz-pad-btn" data-dmx-preset="calma">Calma</button>
+                    <button type="button" class="luz-pad-btn" data-dmx-preset="groove">Groove</button>
+                    <button type="button" class="luz-pad-btn" data-dmx-preset="estadio">Estádio</button>
+                    <button type="button" class="luz-pad-btn" data-dmx-preset="agitada">Agitada</button>
+                    <button type="button" class="luz-pad-btn" data-dmx-preset="caos">Solo/Caos</button>
+                    <button type="button" class="luz-pad-btn" data-dmx-preset="noir">Noir</button>
+                    <button type="button" class="luz-pad-btn" data-dmx-preset="tempestade">Tempestade</button>
+                    <button type="button" class="luz-pad-btn" data-dmx-preset="eclipse">Eclipse</button>
+                </div>
+            </div>
+
+            <!-- Subdivisão de BPM (1/4, 1/2, 1x, 2x, 4x) -->
+            <div class="campo-grupo">
+                <label>Divisor / Multiplicador de BPM das Luzes</label>
+                <div class="dmx-row-btns">
+                    <button type="button" class="luz-pad-btn" data-bpm-div="0.25">1/4 BPM</button>
+                    <button type="button" class="luz-pad-btn" data-bpm-div="0.5">1/2 BPM</button>
+                    <button type="button" class="luz-pad-btn pad-hit" data-bpm-div="1">1x BPM</button>
+                    <button type="button" class="luz-pad-btn" data-bpm-div="2">2x BPM</button>
+                    <button type="button" class="luz-pad-btn" data-bpm-div="4">4x BPM</button>
+                </div>
+            </div>
+
+            <div class="campo-grupo">
+                <label for="dmx-modo-sel">Regulador de Modo de Iluminação</label>
+                <select id="dmx-modo-sel" class="campo-select">
+                    <option value="0">Holofotes Difusos (Palco)</option>
+                    <option value="1">Laser Show (Feixes Cortantes)</option>
+                    <option value="2">Aurora (Ondas Fluídas)</option>
+                    <option value="3">Strobe Rave (Alta Energia)</option>
+                    <option value="4">Pulse Neon (Anéis Concêntricos)</option>
+                    <option value="5">Dramático · Noir Spotlight</option>
+                    <option value="6">Dramático · Tempestade / Relâmpago</option>
+                    <option value="7">Dramático · Eclipse Solar</option>
+                    <option value="8">3D · Vórtice Túnel Infinito</option>
+                    <option value="9">3D · Cyber Estrelas &amp; Grid</option>
+                </select>
+            </div>
+
+            <div class="campo-grupo">
+                <label for="dmx-paleta-sel">Paleta de Cores do Palco</label>
+                <select id="dmx-paleta-sel" class="campo-select">
+                    <option value="auto" selected>AUTO · Cores do vídeo / capa</option>
+                    <option value="0">Azul Safira &amp; Ciano Elétrico</option>
+                    <option value="1">Neon Pink &amp; Roxo</option>
+                    <option value="2">Ouro Solar &amp; Fogo</option>
+                    <option value="3">Esmeralda &amp; Turquesa</option>
+                    <option value="4">Carmesim &amp; Strobe</option>
+                    <option value="custom">Cor Única Personalizada</option>
+                </select>
+            </div>
+
+            <div class="campo-grupo dmx-color-row">
+                <label for="dmx-cor-custom">Cor Personalizada</label>
+                <input type="color" id="dmx-cor-custom" value="#38bdf8">
+            </div>
+
+            <div class="dmx-slider-group">
+                <label>Intensidade Global <span id="dmx-val-int">1.3x</span></label>
+                <input type="range" id="dmx-sl-int" min="0.3" max="2.5" step="0.1" value="1.3">
+            </div>
+            <div class="dmx-slider-group">
+                <label>Velocidade Global (Master) <span id="dmx-val-master-vel">1.0x</span></label>
+                <input type="range" id="dmx-sl-master-vel" min="0.1" max="4.0" step="0.05" value="1.0">
+            </div>
+            <div class="dmx-slider-group">
+                <label>Velocidade dos Holofotes <span id="dmx-val-vel">1.0x</span></label>
+                <input type="range" id="dmx-sl-vel" min="0.1" max="4.0" step="0.05" value="1.0">
+            </div>
+            <div class="dmx-slider-group">
+                <label>Velocidade dos Lasers (Setas &amp; Show) <span id="dmx-val-laser-vel">1.0x</span></label>
+                <input type="range" id="dmx-sl-laser-vel" min="0.1" max="5.0" step="0.05" value="1.0">
+            </div>
+            <div class="dmx-slider-group">
+                <label>Abertura / Varredura <span id="dmx-val-ang">30°</span></label>
+                <input type="range" id="dmx-sl-ang" min="10" max="58" step="1" value="30">
+            </div>
+            <div class="dmx-slider-group">
+                <label>Força do Strobe / Piscada <span id="dmx-val-stb">100%</span></label>
+                <input type="range" id="dmx-sl-stb" min="0" max="1.6" step="0.1" value="1.0">
+            </div>
+            <div class="dmx-slider-group">
+                <label>Velocidade da Piscada <span id="dmx-val-stb-vel">1.0x</span></label>
+                <input type="range" id="dmx-sl-stb-vel" min="0.1" max="4.0" step="0.1" value="1.0">
+            </div>
+            <div class="dmx-slider-group">
+                <label>Reatividade ao Bass <span id="dmx-val-bass">1.2x</span></label>
+                <input type="range" id="dmx-sl-bass" min="0.2" max="2.5" step="0.1" value="1.2">
+            </div>
+            <div class="dmx-slider-group">
+                <label>Sensibilidade do Microfone <span id="dmx-val-mic">1.4x</span></label>
+                <input type="range" id="dmx-sl-mic" min="0.5" max="3.0" step="0.1" value="1.4">
+            </div>
+
+            <!-- Canais DMX: Escolher exatamente quais luzes ficam ligadas -->
+            <div class="campo-grupo">
+                <label>Canais de Luz &amp; Palco (Mesa DMX)</label>
+                <div class="dmx-channels-grid">
+                    <label class="dmx-ch-chip"><input type="checkbox" data-dmx-ch="beams" checked> Holofotes</label>
+                    <label class="dmx-ch-chip"><input type="checkbox" data-dmx-ch="lasers" checked> Lasers</label>
+                    <label class="dmx-ch-chip"><input type="checkbox" data-dmx-ch="halos" checked> Halos / Névoa</label>
+                    <label class="dmx-ch-chip"><input type="checkbox" data-dmx-ch="prism" checked> Prisma / Estrelas</label>
+                    <label class="dmx-ch-chip"><input type="checkbox" data-dmx-ch="spectrum" checked> Espectro</label>
+                    <label class="dmx-ch-chip"><input type="checkbox" data-dmx-ch="strobe" checked> Strobe / Flash</label>
+                    <label class="dmx-ch-chip" style="grid-column:1/-1;"><input type="checkbox" id="dmx-auto-move"> Mover Holofotes Sozinhos (Auto)</label>
+                </div>
+            </div>
+
+            <!-- Blackout Regulável (Fade lento até corte seco + profundidade) -->
+            <div class="dmx-slider-group">
+                <label>Velocidade do Blackout (Fade) <span id="dmx-val-bo-fade">0.6s</span></label>
+                <input type="range" id="dmx-sl-bo-fade" min="0.05" max="4.0" step="0.05" value="0.6">
+            </div>
+            <div class="dmx-slider-group">
+                <label>Nível de Luz no Blackout <span id="dmx-val-bo-lvl">4%</span></label>
+                <input type="range" id="dmx-sl-bo-lvl" min="0" max="0.45" step="0.02" value="0.04">
+            </div>
+
+            <div class="dmx-row-btns" style="margin-top:6px;">
+                <button type="button" class="luz-pad-btn" data-luz-cmd="w"><kbd>W</kbd> Flash</button>
+                <button type="button" class="luz-pad-btn" data-luz-cmd="e"><kbd>E</kbd> Bass</button>
+                <button type="button" class="luz-pad-btn" data-luz-cmd="b"><kbd>B</kbd> Blackout</button>
+                <button type="button" id="dmx-ir-mic-cfg" class="btn o1 btn-sm">Escolher Microfone</button>
+            </div>
+        </div>
+    </aside>
+    <!-- ================= MODAL ================= -->
+    <dialog id="modal-dialog" class="modal-dialog">
+        <article class="modal-box">
+            <header class="modal-header">
+                <h2 id="modal-titulo">Detalhes</h2>
+                <button type="button" id="modal-fechar" class="btn-icone" aria-label="Fechar janela">✕</button>
+            </header>
+            <div id="modal-corpo" class="modal-corpo"></div>
+        </article>
+    </dialog>
+
+    <!-- ================= TOASTS ================= -->
+    <!-- Camada de efeitos animados (Moonwalk & Phil Collins Drum Fill) -->
+    <div class="jl-vignette" aria-hidden="true"></div>
+    <div class="jl-film-grain" aria-hidden="true"></div>
+    <div id="stage-fx-layer" class="stage-fx-layer" aria-hidden="true"></div>
+
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="app.js"></script>
+    <script type="module" src="cloud-sync.js"></script>
+</body>
+
+</html>
